@@ -118,31 +118,27 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
 .closeup-copy h2 { overflow-wrap: anywhere; }
 .closeup-copy p:not(.kicker) { max-width: 22rem; font-size: 1.05rem; }
 
-.gallery { width: min(100% - 6rem, 66rem); padding-block: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: var(--header); }
+.gallery { --gallery-width: min(100% - 6rem, 66rem); padding-top: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: var(--header); }
+.gallery-intro, .card { width: var(--gallery-width); margin-inline: auto; }
 .gallery-help { margin: .95rem 0 1.5rem; color: var(--muted); line-height: 1.5; }
 .cards {
   --card-top: calc(var(--header) + 1rem);
-  --photo-height: clamp(11rem, 56svh, 35rem);
+  --photo-height: clamp(11rem, min(56svh, 100dvh - var(--card-top) - 13rem), 35rem);
+  --card-gap: clamp(7rem, 27svh, 17rem);
   display: flow-root;
   isolation: isolate;
 }
-.cards::after {
-  content: "";
-  display: block;
-  height: max(10rem, calc(100dvh - var(--card-top) - var(--photo-height)));
-}
 .card-stop { display: block; scroll-margin-top: var(--card-top); }
+.card-stop:not(:first-child) { margin-top: var(--card-gap); }
 .card {
   position: sticky;
   top: var(--card-top);
   overflow: hidden;
-  margin-bottom: clamp(7rem, 27svh, 17rem);
   border: 1px solid #6e4a37;
   border-radius: .65rem;
   background: var(--surface);
   box-shadow: 0 -.5rem 1.5rem #100e0d98, 0 1.5rem 3.5rem #0a0705a3;
 }
-.card:last-child { margin-bottom: 0; }
 .card:focus-within { z-index: 1; }
 .card-stop:target + .card { border-color: var(--orange); }
 .card-tab {
@@ -164,16 +160,19 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
 .card a { display: inline-block; padding-block: .4rem; color: var(--orange); font-size: .88rem; text-decoration: underline; text-underline-offset: .2em; }
 .card a:last-child { color: var(--muted); }
 .footer { background: #1b1512; border-top: 1px solid var(--line); }
+.cards > .footer { margin-top: max(10rem, calc(100dvh - var(--card-top) - var(--photo-height))); }
 .footer-inner { min-height: 6rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; padding-block: 1.2rem; }
 .footer p { color: var(--muted); font-size: .92rem; margin: 0; }
 
 @media (max-width: 62rem) {
   .shell, .intro-bottom { width: calc(100% - 3rem); }
+  .gallery { --gallery-width: calc(100% - 3rem); }
 }
 
 @media (max-width: 48rem) {
   :root { --header: 3.55rem; }
   .shell, .intro-bottom { width: calc(100% - 2rem); }
+  .gallery { --gallery-width: calc(100% - 2rem); }
   .header-model { display: none; }
   .intro, .scan, .closeup { align-items: start; padding-top: clamp(5.1rem, 13svh, 8.5rem); }
   .intro-copy, .closeup-copy { width: min(100%, 28rem); padding-block: 0; }
@@ -186,8 +185,10 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
   .stage-shade::before { background: linear-gradient(180deg, #100e0df9 12%, #100e0dab 30%, transparent 55%); }
   .node-ring { width: 1.15rem; height: 1.15rem; }
   .node-ring::after { width: .38rem; height: .38rem; }
-  .cards { --photo-height: clamp(12rem, 44svh, 28rem); }
-  .card:not(:last-child) { margin-bottom: max(7rem, calc(100svh - var(--card-top) - var(--photo-height) - 6.5rem)); }
+  .cards {
+    --photo-height: clamp(11rem, min(44svh, 100dvh - var(--card-top) - 17rem), 28rem);
+    --card-gap: max(7rem, calc(100svh - var(--card-top) - var(--photo-height) - 6.5rem));
+  }
   .card-copy, .card-tab { padding-inline: .85rem; }
 }
 
@@ -198,7 +199,7 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
   .intro-bottom { bottom: .7rem; }
   .scan { padding-top: 4.5rem; }
   .card { position: relative; top: auto; }
-  .cards::after { height: 2rem; }
+  .cards > .footer { margin-top: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
