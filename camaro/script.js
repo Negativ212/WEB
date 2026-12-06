@@ -13,7 +13,6 @@ const nodeLinks = Array.from(nodes.querySelectorAll(".node"));
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const defaultLens = [.294, .495];
 let lens = defaultLens;
-let lensPinned = false;
 let frame = 0;
 let layout;
 let camera;
@@ -71,8 +70,7 @@ function render() {
   const x = lerp(current.x, upcoming.x, t);
   const y = lerp(current.y, upcoming.y, t);
   const scan = lerp(current.scan, upcoming.scan, t);
-  const radius = Math.max(50, Math.min(115, width * .097));
-  const lensRadius = lensPinned ? radius * 1.15 : radius;
+  const lensRadius = Math.max(50, Math.min(115, width * .097));
   const [u, v] = lens;
   const ringX = x + artWidth * u;
   const ringY = y + artWidth * (2 / 3) * v;
@@ -107,30 +105,21 @@ function refreshLayout() {
   scheduleRender();
 }
 
-function placeLens(event, fix) {
+function placeLens(event) {
   if (!camera || camera.scan > .6 || event.target.closest("a")) return;
   const bounds = stage.getBoundingClientRect();
   const u = (event.clientX - bounds.left - camera.x) / camera.width;
   const v = (event.clientY - bounds.top - camera.y) / (camera.width * (2 / 3));
   if (u < .025 || u > .97 || v < .24 || v > .78) return;
   lens = [u, v];
-  if (fix) lensPinned = true;
   scheduleRender();
 }
 
 stage.addEventListener("pointermove", event => {
-  const touch = event.pointerType === "touch";
-  if ((touch && event.buttons) || (!touch && !lensPinned)) placeLens(event, false);
-});
-stage.addEventListener("pointerdown", event => {
-  if (event.pointerType === "touch") placeLens(event, true);
-});
-stage.addEventListener("click", event => {
-  if (event.pointerType !== "touch") placeLens(event, true);
+  if (event.pointerType !== "touch" || event.buttons) placeLens(event);
 });
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape") return;
-  lensPinned = false;
   lens = defaultLens;
   scheduleRender();
 });

@@ -120,7 +120,17 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
 
 .gallery { width: min(100% - 6rem, 66rem); padding-block: clamp(4.5rem, 9vw, 8rem); scroll-margin-top: var(--header); }
 .gallery-help { margin: .95rem 0 1.5rem; color: var(--muted); line-height: 1.5; }
-.cards { --card-top: calc(var(--header) + 1rem); display: flow-root; isolation: isolate; padding-bottom: 2rem; }
+.cards {
+  --card-top: calc(var(--header) + 1rem);
+  --photo-height: clamp(11rem, 56svh, 35rem);
+  display: flow-root;
+  isolation: isolate;
+}
+.cards::after {
+  content: "";
+  display: block;
+  height: max(10rem, calc(100dvh - var(--card-top) - var(--photo-height)));
+}
 .card-stop { display: block; scroll-margin-top: var(--card-top); }
 .card {
   position: sticky;
@@ -146,7 +156,7 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
 }
 .card-tab h3 { margin: 0; font-size: clamp(1.3rem, 2.4vw, 2.05rem); letter-spacing: -.025em; }
 .card-tab span { color: var(--orange); font-size: .85rem; font-weight: 700; white-space: nowrap; }
-.card img { display: block; width: 100%; height: clamp(11rem, 56svh, 35rem); object-fit: contain; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at center, #261e1a, #13100e); }
+.card img { display: block; width: 100%; height: var(--photo-height); object-fit: contain; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at center, #261e1a, #13100e); }
 .card-suspension img { background: #fff; }
 .card-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .75rem 1.35rem; }
 .card-copy p { margin: 0; color: var(--muted); }
@@ -176,9 +186,8 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
   .stage-shade::before { background: linear-gradient(180deg, #100e0df9 12%, #100e0dab 30%, transparent 55%); }
   .node-ring { width: 1.15rem; height: 1.15rem; }
   .node-ring::after { width: .38rem; height: .38rem; }
-  .card { --photo-height: clamp(12rem, 44svh, 28rem); }
+  .cards { --photo-height: clamp(12rem, 44svh, 28rem); }
   .card:not(:last-child) { margin-bottom: max(7rem, calc(100svh - var(--card-top) - var(--photo-height) - 6.5rem)); }
-  .card img { height: var(--photo-height); }
   .card-copy, .card-tab { padding-inline: .85rem; }
 }
 
@@ -189,6 +198,7 @@ h2 { font-size: clamp(2.4rem, 5vw, 5rem); line-height: .97; letter-spacing: -.05
   .intro-bottom { bottom: .7rem; }
   .scan { padding-top: 4.5rem; }
   .card { position: relative; top: auto; }
+  .cards::after { height: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
