@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ТАЕТ — Вкус детства</title>
+<meta name="description" content="Мороженое ТАЕТ. Прогуляйтесь по летней Казани, узнайте историю фабрик и выберите любимый вкус.">
+<meta name="theme-color" content="#fff7e8">
+<link rel="icon" href="assets/logo.svg"><link rel="preload" href="assets/script.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true"><symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 23C10 20 3 12.7 3 9a9 9 0 1 1 18 0c0 3.7-7 11-9 14Zm0-10.7a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6Z"/></symbol></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="ТАЕТ, в начало"><img src="assets/logo.svg" alt="ТАЕТ"></a>
+<nav id="menu" aria-label="Разделы"><a href="#catalog">Мороженое</a><a href="#history">Наша история</a><button data-quiz>Подобрать вкус</button></nav>
+<a class="cta locate" href="#shops"><svg aria-hidden="true"><use href="#pin"/></svg>Где купить</a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<picture><source media="(max-width:760px)" srcset="assets/portrait.webp"><img class="panorama" src="assets/summer.webp" fetchpriority="high" alt="Летняя набережная Казани, красный фургончик ТАЕТ и пломбир в вафельном стаканчике"></picture>
+<div class="wrap heroInner"><h1 id="headline">Вкус<br>детства</h1><p>Делаем мороженое с 1990 года</p><a class="cta" href="#catalog">Выбрать мороженое</a></div>
+</section>
+<section id="history" aria-labelledby="histTitle"><div class="stage"><div class="wrap historyInner">
+<div class="story"><h2 id="histTitle">Как мы росли</h2>
+<div id="chapter" aria-live="polite" aria-atomic="true"></div>
+<div class="years" role="group" aria-label="Год открытия фабрики"></div>
+</div>
+<figure aria-label="Карта фабрик России">
+<svg viewBox="0 0 1000 480" role="img" aria-labelledby="mapTitle"><title id="mapTitle">Фабрики ТАЕТ</title><image href="assets/russia.svg" width="1000" height="480"/>
+<path id="route" fill="none" stroke="#ce1015" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 12"/>
+<g id="towns"></g><image id="plane" href="assets/plane.webp" x="-69" y="-45" width="138" height="90"/></svg>
+<figcaption id="townList"></figcaption>
+</figure>
+</div></div></section>
+<section id="catalog" class="block"><div class="wrap">
+<div class="sectionHead"><h2>Наше мороженое</h2><button class="outline" data-quiz>Подобрать вкус</button></div>
+<div class="filters" role="group" aria-label="Вид мороженого"></div><div class="products"></div>
+</div></section>
+<section id="shops" class="block"><div class="wrap shopsInner">
+<img src="assets/van.webp" loading="lazy" alt="Красный фургончик с мороженым ТАЕТ">
+<div><h2>Где купить</h2><p>Выберите город, чтобы найти магазины с мороженым на Яндекс Картах.</p>
+<label for="city">Ваш город</label><div class="search"><select id="city"></select><a class="cta" id="maps" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>На карте</a></div>
+<small>«ТАЕТ» — вымышленная марка. На карте показан общий поиск мороженого в городе.</small></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/logo.svg" alt="ТАЕТ, в начало"></a><span>Демонстрационный проект. История и ассортимент придуманы.</span><a href="#top">Наверх</a></div></footer>
+<dialog aria-labelledby="dialogTitle"><button class="close" aria-label="Закрыть" autofocus>×</button><div id="detail"></div></dialog>
+</body></html>
