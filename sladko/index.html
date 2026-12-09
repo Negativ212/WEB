@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff1d9">
+  <title>СЛАДКО — подарочные наборы за 690 ₽</title>
+  <meta name="description" content="Соберите подарок из шести сладостей на конвейере СЛАДКО. Мармелад, шоколад, зефир и карамель на ваш выбор.">
+  <link rel="icon" href="art/0.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">СЛАДКО</a>
+    <nav id="nav" aria-label="Меню">
+      <a href="#sets">Готовые наборы</a>
+      <a href="#factory" data-start>Собрать свой</a>
+      <a href="#questions">Вопросы</a>
+    </nav>
+    <button class="basket" data-action="cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg>
+      Корзина <span id="count" hidden></span>
+    </button>
+    <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <img class="factoryArt" src="art/gift-hero.webp" fetchpriority="high" alt="Полосатая коробка СЛАДКО с шоколадом, мармеладом и зефиром">
+    <div class="heroText">
+      <h1>Сладкий<br>подарок</h1>
+      <p>Собери набор из 6 любимых сладостей. Коробка и красный бант уже в цене.</p>
+      <div class="heroActions">
+        <a class="primary" data-start href="#factory">Собрать за 690 ₽</a>
+        <a class="under" href="#sets">Готовые наборы</a>
+      </div>
+    </div>
+  </section>
+  <section id="sets" class="pageSection" aria-labelledby="setsTitle">
+    <h2 id="setsTitle">Готовые наборы</h2>
+    <p class="lead">В каждой коробке шесть сладостей. Любую можно заменить.</p>
+    <div id="collection"></div>
+  </section>
+  <section id="factory" aria-label="Сборка подарка">
+    <div class="station" data-room="0">
+      <div class="stage">
+        <div class="intro">
+          <h2 id="roomTitle">Собери свой набор</h2>
+          <p>Выбери 6 сладостей за 690 ₽. Вкусы можно повторять.</p>
+          <div class="rooms" role="group" aria-label="Выбрать цех">
+            <button data-room="0">Мармелад</button>
+            <button data-room="1">Шоколад</button>
+            <button data-room="2">Зефир и леденцы</button>
+          </div>
+        </div>
+        <div class="line">
+          <img class="motor" src="art/motor.webp" alt="">
+          <div class="belt" aria-hidden="true"></div>
+          <div id="choices"></div>
+        </div>
+        <button class="box" data-action="cart" aria-label="Посмотреть содержимое коробки">
+          <span class="boxArt">
+            <img src="art/box.webp" alt="">
+            <span id="filling"></span>
+            <img class="front" src="art/box.webp" alt="">
+          </span>
+          <span class="meter" id="meter">0 из 6</span>
+        </button>
+        <div class="rail" aria-hidden="true">
+          <div class="carriage">
+            <div class="piston"><img class="claw" src="art/claw.webp" alt=""></div>
+            <div class="trolley"></div>
+          </div>
+        </div>
+        <div class="stageFoot">
+          <button class="under" data-action="sets">Готовые наборы</button>
+          <button class="primary" id="next"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section hidden id="finish" aria-labelledby="finishTitle">
+    <div class="packing">
+      <div class="finishText">
+        <h2 id="finishTitle"></h2>
+        <p id="summary"></p>
+        <button class="primary" id="finishAction"></button>
+        <button class="under" data-action="cart" id="edit">Изменить набор</button>
+      </div>
+      <div class="present"><img id="gift" src="art/closed.webp" alt="Подарочная коробка СЛАДКО"></div>
+    </div>
+    <div class="contents"><h3>В коробке</h3><div id="slots"></div></div>
+  </section>
+  <section class="pageSection questions" id="questions">
+    <div><h2>О подарке</h2><a class="primary" href="#sets">Выбрать набор</a></div>
+    <div class="answers">
+      <details open><summary>Что входит в 690 ₽?</summary><p>Шесть сладостей на выбор, полосатая коробка и красная лента. Цена одинакова для готовых наборов и для коробки, которую ты собираешь сам.</p></details>
+      <details><summary>Можно взять несколько одинаковых конфет?</summary><p>Да, хоть шесть трюфелей. В конструкторе нажми «+» несколько раз. Количество можно изменить в корзине.</p></details>
+      <details><summary>Как заменить сладость в готовом наборе?</summary><p>Выбери набор, открой корзину и нажми «−» рядом со сладостью. Затем нажми «Выбрать сладости» и добавь другой вкус на фабрике.</p></details>
+      <details><summary>Как получить подарок?</summary><p>Это демонстрационный магазин. Можно собрать подарок и скачать его состав. Приём оплаты и доставка пока отключены.</p></details>
+    </div>
+  </section>
+</main>
+<footer><a href="#top" class="brand">СЛАДКО</a><small>Демонстрационный магазин · Цены условные</small><button data-action="delivery">Доставка</button></footer>
+<dialog aria-labelledby="dialogTitle"><button class="close" aria-label="Закрыть">×</button><div id="panel"></div></dialog>
+<div id="status" role="status" aria-live="polite"></div>
+
+</body></html>
